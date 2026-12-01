@@ -4,8 +4,9 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://d4ejyublqb4mf"
 path.s3tc="res://.godot/imported/lowpoly_city_street_pack_buildings_stylized_6.png-6dd5a0ea699e3cc0b1f644d153c9b4ca.s3tc.ctex"
+path.etc2="res://.godot/imported/lowpoly_city_street_pack_buildings_stylized_6.png-6dd5a0ea699e3cc0b1f644d153c9b4ca.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 generator_parameters={
@@ -15,7 +16,7 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/lowpoly_city_street_pack_buildings_stylized_6.png"
-dest_files=["res://.godot/imported/lowpoly_city_street_pack_buildings_stylized_6.png-6dd5a0ea699e3cc0b1f644d153c9b4ca.s3tc.ctex"]
+dest_files=["res://.godot/imported/lowpoly_city_street_pack_buildings_stylized_6.png-6dd5a0ea699e3cc0b1f644d153c9b4ca.s3tc.ctex", "res://.godot/imported/lowpoly_city_street_pack_buildings_stylized_6.png-6dd5a0ea699e3cc0b1f644d153c9b4ca.etc2.ctex"]
 
 [params]
 

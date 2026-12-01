@@ -4,8 +4,9 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://nrae7ygw7vjh"
 path.s3tc="res://.godot/imported/mclaren_f1_1993_by_alex.ka_10.png-63f12971421dcd33d8ecfe20d7d224bc.s3tc.ctex"
+path.etc2="res://.godot/imported/mclaren_f1_1993_by_alex.ka_10.png-63f12971421dcd33d8ecfe20d7d224bc.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 generator_parameters={
@@ -15,7 +16,7 @@ generator_parameters={
 [deps]
 
 source_file="res://mclaren_f1_1993_by_alex.ka_10.png"
-dest_files=["res://.godot/imported/mclaren_f1_1993_by_alex.ka_10.png-63f12971421dcd33d8ecfe20d7d224bc.s3tc.ctex"]
+dest_files=["res://.godot/imported/mclaren_f1_1993_by_alex.ka_10.png-63f12971421dcd33d8ecfe20d7d224bc.s3tc.ctex", "res://.godot/imported/mclaren_f1_1993_by_alex.ka_10.png-63f12971421dcd33d8ecfe20d7d224bc.etc2.ctex"]
 
 [params]
 

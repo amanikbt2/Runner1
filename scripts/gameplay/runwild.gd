@@ -40,6 +40,7 @@ func _ready() -> void:
 	AudioManager.apply_settings(bool(save_data.get("muted", false)), float(save_data.get("sfx", 0.8)))
 	_build_world()
 	city_environment.obstacle_hit.connect(_on_obstacle_hit)
+	city_environment.plane_ride_started.connect(_on_plane_ride_started)
 	city_environment.coin_collected.connect(_on_coin_collected)
 	city_environment.near_miss.connect(_on_near_miss)
 	city_environment.route_chosen.connect(_on_route_chosen)
@@ -349,8 +350,16 @@ func _build_pursuer() -> void:
 	pursuer.position = Vector3(0, 0, 6.0)
 
 func _on_obstacle_hit(body: Node3D) -> void:
-	if body == runner and screen == "game" and not game_over:
+	if body == runner and screen == "game" and not game_over and runner.crash_grace_left <= 0.0 and not runner.plane_ride_active:
 		_finish_run()
+
+func _on_plane_ride_started(body: Node3D, plane: Node3D) -> void:
+	if body != runner or screen != "game" or game_over or not is_instance_valid(runner):
+		return
+	runner.call_deferred("start_plane_ride", plane)
+	style_score += 350
+	chase_pressure = maxf(0.0, chase_pressure - 0.2)
+	_show_toast("PLANE LIFT  ·  +350 STYLE")
 
 func _on_coin_collected(world_position: Vector3) -> void:
 	if screen != "game" or game_over:
@@ -365,6 +374,8 @@ func _on_coin_collected(world_position: Vector3) -> void:
 
 func _on_near_miss() -> void:
 	near_miss_combo += 1
+	if is_instance_valid(runner):
+		runner.play_action_animation("Roll")
 	style_score += 100 * near_miss_combo
 	chase_pressure = maxf(0.0, chase_pressure - 0.32)
 	_show_toast("CLOSE CALL  ·  x%d STYLE  +%d" % [near_miss_combo, 100 * near_miss_combo])
@@ -430,7 +441,7 @@ func _process(delta: float) -> void:
 		score=int(distance*10.0)+run_coins*25+style_score
 		camera.position.x=lerpf(camera.position.x,runner.position.x*0.22,delta*2.0)
 		camera.position.z=runner.position.z+RUN_CAMERA_TRAIL
-		camera.position.y=RUN_CAMERA_HEIGHT
+		camera.position.y=RUN_CAMERA_HEIGHT + runner.position.y * 0.35
 		camera.look_at(runner.position+Vector3(0,1,-RUN_CAMERA_LOOK_AHEAD))
 		if is_instance_valid(pursuer):
 			var target_gap := 3.8 + (1.0 - chase_pressure) * 3.2
@@ -445,7 +456,7 @@ func _update_world() -> void:
 	city_environment.update_run(runner.position.z, get_process_delta_time(), runner.position.x)
 
 func _finish_run() -> void:
-	game_over=true; runner.set_physics_process(false); get_tree().paused=false
+	game_over=true; runner.play_action_animation("Roll"); runner.set_physics_process(false); get_tree().paused=false
 	AudioManager.play_crash()
 	_spawn_coin_burst(runner.global_position + Vector3(0, 1, 0))
 	save_data["coins"]=int(save_data["coins"])+run_coins
@@ -465,6 +476,7 @@ func _show_game_over() -> void:
 
 func _pause_game() -> void:
 	if screen != "game" or game_over: return
+	if is_instance_valid(runner): runner.play_action_animation("Idle")
 	paused_run=true; get_tree().paused=true
 	var box:=_center_screen("PAUSED")
 	box.process_mode=Node.PROCESS_MODE_ALWAYS

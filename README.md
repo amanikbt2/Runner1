@@ -13,7 +13,9 @@ RUNWILD is an original, landscape-first 3D endless runner prototype for Android 
 - A pursuing matatu with a readable heat meter, near-miss combos, and style-score rewards for risky clean dodges and route choices.
 - Imported repeating asphalt road sections and four detailed traffic/parked vehicle models from `assets/free_ukraine_cars.glb`.
 - Authored low-poly buildings, trees, streetlights, and benches from the city asset packs used throughout the gameplay track.
-- Rigged player character loaded from `assets/rigged guy2.glb`, with imported idle, jump, land, and slide animations.
+- Eight additional building GLBs from `New models` now fill both the street-facing and second building rows, with a supplied rigged pedestrian model placed along the sidewalks.
+- `grass1.glb`, `grass2.glb`, and `grass3.glb` fill roadside and empty second-row gaps with fitted grass patches; the dense original `grass1.glb` is preserved under `assets/source_models/` while the game uses a sampled copy.
+- Rigged player character loaded from `assets/rigged guy2.glb`, using its imported push, jump, land, swim-slide, and roll animations.
 
 ## Scene catalog
 
@@ -57,7 +59,7 @@ The smoke script checks the scene catalog, arrow bindings, track recycling, movi
 - **Track/environment:** create a new environment scene and track generator, then add its ID to `game_info.json` under `scenes`.
 - **Mission:** add counters/rewards to the save `missions` dictionary, update them in `_finish_run()`, and guard claims with the `claimed` array.
 - **Character:** add a palette and unlock rule in the character menu. Keep movement and collision independent of the visual hierarchy.
-- **Models:** `assets/rigged guy2.glb` supplies the animated player model. `assets/free_ukraine_cars.glb` supplies the road and vehicles. `assets/lowpoly_city_street_pack_buildings_stylized.glb` and `assets/modular_buildings.glb` supply buildings, trees, streetlights, and benches. Keep models separate from gameplay/collision nodes.
+- **Models:** `assets/rigged guy2.glb` supplies the animated player model. `assets/free_ukraine_cars.glb` supplies the road and vehicles. The city packs and the additional architecture GLBs in `assets/` supply recycled street and skyline buildings; `assets/Rigged guy.glb` supplies sidewalk pedestrians. Keep models separate from gameplay/collision nodes.
 
 ## Known limitations
 

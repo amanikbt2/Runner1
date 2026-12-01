@@ -4,8 +4,9 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://dtjekb5a6eunh"
 path.s3tc="res://.godot/imported/Rigged guy_Image_0.png-29c057bfcdf1230069142d8b35840571.s3tc.ctex"
+path.etc2="res://.godot/imported/Rigged guy_Image_0.png-29c057bfcdf1230069142d8b35840571.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 generator_parameters={
@@ -15,7 +16,7 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/Rigged guy_Image_0.png"
-dest_files=["res://.godot/imported/Rigged guy_Image_0.png-29c057bfcdf1230069142d8b35840571.s3tc.ctex"]
+dest_files=["res://.godot/imported/Rigged guy_Image_0.png-29c057bfcdf1230069142d8b35840571.s3tc.ctex", "res://.godot/imported/Rigged guy_Image_0.png-29c057bfcdf1230069142d8b35840571.etc2.ctex"]
 
 [params]
 

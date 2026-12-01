@@ -2,6 +2,7 @@ extends Node3D
 class_name CityEnvironment
 
 signal obstacle_hit(body: Node3D)
+signal plane_ride_started(body: Node3D, plane: Node3D)
 signal coin_collected(world_position: Vector3)
 signal near_miss()
 signal route_chosen(route_name: String, district_name: String)
@@ -23,6 +24,7 @@ func start_run() -> void:
 	run_track.name = "CityTrack"
 	add_child(run_track)
 	run_track.obstacle_hit.connect(func(body: Node3D) -> void: obstacle_hit.emit(body))
+	run_track.plane_ride_started.connect(func(body: Node3D, plane: Node3D) -> void: plane_ride_started.emit(body, plane))
 	run_track.coin_collected.connect(func(pos: Vector3) -> void: coin_collected.emit(pos))
 	run_track.near_miss.connect(func() -> void: near_miss.emit())
 	run_track.route_chosen.connect(func(route_name: String, district_name: String) -> void: route_chosen.emit(route_name, district_name))
